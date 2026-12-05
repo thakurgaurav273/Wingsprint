@@ -1,0 +1,196 @@
+<div class="booking-page">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="#">Turkey</a>
+        <span class="separator">›</span>
+        <a href="#">Istanbul</a>
+        <span class="separator">›</span>
+        <span class="current">{{flight?.airline}} {{flight?.aircraft}}</span>
+    </div>
+
+    <div class="booking-container">
+        <!-- Main Content -->
+        <div class="booking-main">
+            <!-- Flight Summary Card -->
+            <div class="flight-summary-card">
+                <div class="summary-header">
+                    <div class="flight-title-section">
+                        <h1 class="flight-title">{{flight?.airline}} {{flight?.aircraft}}</h1>
+                        <div class="flight-meta">
+                            <span class="return-date">Return {{flight?.returnDate || 'Wed, Dec 8'}}</span>
+                            <span class="duration">{{flight?.duration || '2h 28m'}}</span>
+                        </div>
+                    </div>
+                    <span class="price">${{priceBreakdown.total}}</span>
+                </div>
+
+                <div class="airline-segment">
+                    <div class="airline-info">
+                        <img [src]="flight?.airlineLogo || 'assets/emirates.png'" alt="Airline" class="airline-logo" />
+                        <div class="airline-details">
+                            <span class="airline-name">{{flight?.airline}}</span>
+                            <span class="aircraft">{{flight?.aircraft || 'Airbus A320'}}</span>
+                        </div>
+                    </div>
+                    <div class="amenities">
+                        <span class="amenity">✈</span>
+                        <span class="amenity">📶</span>
+                        <span class="amenity">🔌</span>
+                        <span class="amenity">🍽</span>
+                        <span class="amenity">♿</span>
+                    </div>
+                </div>
+
+                <div class="flight-timeline">
+                    <div class="time-block">
+                        <span class="time">{{flight?.segment?.departureTime || '12:00 pm'}}</span>
+                        <span class="airport">{{flight?.segment?.origin || 'Newark(EWR)'}}</span>
+                    </div>
+                    <div class="timeline-visual">
+                        <div class="line"></div>
+                        <div class="plane-icon">✈</div>
+                        <div class="line"></div>
+                    </div>
+                    <div class="time-block">
+                        <span class="time">{{flight?.segment?.arrivalTime || '12:00 pm'}}</span>
+                        <span class="airport">{{flight?.segment?.destination || 'Newark(EWR)'}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Options -->
+            <div class="payment-options">
+                <div class="payment-option" [class.selected]="paymentOption === 'full'"
+                    (click)="selectPaymentOption('full')">
+                    <div class="option-info">
+                        <h3>Pay in full</h3>
+                        <p>Pay the total and you are all set</p>
+                    </div>
+                    <div class="option-radio">
+                        <span class="radio" [class.checked]="paymentOption === 'full'"></span>
+                    </div>
+                </div>
+
+                <div class="payment-option" [class.selected]="paymentOption === 'partial'"
+                    (click)="selectPaymentOption('partial')">
+                    <div class="option-info">
+                        <h3>Pay part now, part later</h3>
+                        <p>Pay ${{getPartialAmount()}} now, and the rest (${{getPartialAmount()}}) will be automatically
+                            charged to the same payment method on Nov 14, 2022. No extra fees.</p>
+                        <a href="#" class="more-info">More info</a>
+                    </div>
+                    <div class="option-radio">
+                        <span class="radio" [class.checked]="paymentOption === 'partial'"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login/Signup Section -->
+            <div class="login-section" *ngIf="!showCardSection">
+                <h2>Login or Sign up to book</h2>
+
+                <div class="phone-input-wrapper">
+                    <input type="tel" [(ngModel)]="phoneNumber" placeholder="Phone Number" class="phone-input" />
+                </div>
+                <p class="phone-note">We'll call or text you to confirm your number. Standard message and data rates
+                    apply. <a href="#">Privacy Policy</a></p>
+
+                <button class="continue-btn" (click)="continueWithPhone()">Continue</button>
+
+                <div class="divider">
+                    <span>Or</span>
+                </div>
+
+                <div class="social-login-buttons">
+                    <button class="social-btn facebook" (click)="loginWithFacebook()">
+                        <img src="assets/fb.png" alt="Facebook" />
+                    </button>
+                    <button class="social-btn google" (click)="loginWithGoogle()">
+                        <img src="assets/google.png" alt="Google" />
+                    </button>
+                    <button class="social-btn apple" (click)="loginWithApple()">
+                        <img src="assets/apple.png" alt="Apple" />
+                    </button>
+                </div>
+
+                <button class="email-btn" (click)="continueWithEmail()">
+                    <span class="email-icon">✉</span>
+                    Continue with email
+                </button>
+            </div>
+
+            <!-- Card Section (shown after phone/login) -->
+            <div class="card-section" *ngIf="showCardSection">
+                <div class="saved-card" *ngIf="savedCard">
+                    <div class="card-info">
+                        <img src="assets/visa.png" alt="Visa" class="card-logo" onerror="this.style.display='none'" />
+                        <span class="card-number">**** {{savedCard.lastFour}}</span>
+                        <span class="card-expiry">{{savedCard.expiry}}</span>
+                    </div>
+                    <span class="card-selected">●</span>
+                </div>
+
+                <div class="add-card" (click)="addNewCard()">
+                    <div class="add-card-icon">
+                        <span>+</span>
+                    </div>
+                    <span class="add-card-text">Add a new card</span>
+                </div>
+
+                <button class="pay-btn" (click)="processPayment()">
+                    Pay ${{priceBreakdown.total}}
+                </button>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="booking-sidebar">
+            <div class="sidebar-card">
+                <div class="sidebar-flight-image">
+                    <img [src]="flight?.mainImage || 'assets/flight.jpeg'" alt="Flight" />
+                </div>
+                <div class="sidebar-content">
+                    <div class="sidebar-header">
+                        <span class="sidebar-class">Economy</span>
+                        <h3 class="sidebar-title">{{flight?.airline}} {{flight?.aircraft}}</h3>
+                    </div>
+                    <div class="sidebar-rating">
+                        <span class="rating-badge">{{flight?.rating || '4.2'}}</span>
+                        <span class="rating-text">Very Good</span>
+                        <span class="review-count">{{flight?.reviewCount || 54}} reviews</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-divider"></div>
+
+                <p class="protected-text">Your booking is protected by <strong>golobe</strong></p>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="price-details">
+                    <h4>Price Details</h4>
+                    <div class="price-row">
+                        <span>Base Fare</span>
+                        <span>${{priceBreakdown.baseFare}}</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Discount</span>
+                        <span>${{priceBreakdown.discount}}</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Taxes</span>
+                        <span>${{priceBreakdown.taxes}}</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Service Fee</span>
+                        <span>${{priceBreakdown.serviceFee}}</span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Total</span>
+                        <span>${{priceBreakdown.total}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

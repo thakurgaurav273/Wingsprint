@@ -1,0 +1,427 @@
+.flight-details-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 40px;
+    background-color: #fff;
+}
+
+// Breadcrumb
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+
+    a {
+        color: #FF8682;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .separator {
+        color: #999;
+    }
+
+    .current {
+        color: #112211;
+    }
+}
+
+// Flight Header
+.flight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.flight-info {
+    .flight-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #112211;
+        margin: 0 0 8px 0;
+    }
+
+    .location {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #112211;
+        font-size: 14px;
+        margin-bottom: 12px;
+
+        .location-icon {
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    .rating-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .rating-badge {
+            background: #8DD3BB;
+            color: #112211;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .rating-text {
+            color: #112211;
+            font-weight: 500;
+        }
+
+        .review-count {
+            color: #112211;
+            font-size: 12px;
+        }
+    }
+}
+
+.flight-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+
+    .price {
+        font-size: 32px;
+        font-weight: 700;
+        color: #FF8682;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #8DD3BB;
+            border-radius: 4px;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+
+            &:hover,
+            &.active {
+                background: #8DD3BB;
+                color: white;
+
+                svg {
+                    stroke: white;
+                }
+            }
+
+            svg {
+                stroke: #8DD3BB;
+            }
+        }
+
+        .book-now-btn {
+            background: #8DD3BB;
+            color: #112211;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+
+            &:hover {
+                background: #7bc4ab;
+            }
+        }
+    }
+}
+
+// Flight Image
+.flight-image-container {
+    width: 100%;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 32px;
+
+    .main-flight-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+// Features Section
+.features-section {
+    margin-bottom: 32px;
+
+    .features-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #112211;
+            margin: 0;
+        }
+
+        .class-selection {
+            display: flex;
+            gap: 24px;
+
+            .class-option {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+                font-size: 14px;
+
+                input[type="checkbox"] {
+                    accent-color: #8DD3BB;
+                }
+            }
+        }
+    }
+
+    .feature-thumbnails {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+
+        .thumbnail {
+            width: 120px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+}
+
+// Policies Section
+.policies-section {
+    background: #8DD3BB;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+
+    .section-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #112211;
+        margin: 0 0 16px 0;
+    }
+
+    .policies-list {
+        display: flex;
+        gap: 40px;
+
+        .policy-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #112211;
+            font-size: 14px;
+
+            .policy-icon {
+                color: #112211;
+                font-size: 8px;
+            }
+        }
+    }
+}
+
+// Segments Section
+.segments-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .segment {
+        border: 1px solid #E7E7E7;
+        border-radius: 12px;
+        padding: 24px;
+    }
+
+    .segment-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 16px;
+
+        .segment-type {
+            font-weight: 600;
+            color: #112211;
+        }
+
+        .segment-duration {
+            color: #112211;
+            font-size: 14px;
+        }
+    }
+
+    .segment-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #E7E7E7;
+
+        .airline-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .airline-logo {
+                width: 80px;
+                height: 40px;
+                object-fit: contain;
+                padding: 8px;
+                background: #8DD3BB;
+                border-radius: 8px;
+            }
+
+            .airline-details {
+                display: flex;
+                flex-direction: column;
+
+                .airline-name {
+                    font-weight: 600;
+                    color: #112211;
+                }
+
+                .aircraft {
+                    font-size: 12px;
+                    color: #666;
+                }
+            }
+        }
+
+        .amenities {
+            display: flex;
+            gap: 16px;
+
+            .amenity {
+                width: 24px;
+                height: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+        }
+    }
+
+    .flight-timeline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .time-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .time {
+                font-size: 20px;
+                font-weight: 600;
+                color: #112211;
+            }
+
+            .airport {
+                font-size: 12px;
+                color: #666;
+            }
+        }
+
+        .timeline-visual {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 24px;
+
+            .line {
+                flex: 1;
+                height: 2px;
+                background: #E7E7E7;
+            }
+
+            .plane-icon {
+                font-size: 20px;
+                color: #112211;
+                transform: rotate(0deg);
+            }
+        }
+    }
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .flight-details-page {
+        padding: 16px;
+    }
+
+    .flight-header {
+        flex-direction: column;
+        gap: 16px;
+
+        .flight-actions {
+            align-items: flex-start;
+            width: 100%;
+
+            .action-buttons {
+                width: 100%;
+
+                .book-now-btn {
+                    flex: 1;
+                }
+            }
+        }
+    }
+
+    .flight-image-container {
+        height: 250px;
+    }
+
+    .features-section {
+        .features-header {
+            flex-direction: column;
+            gap: 16px;
+            align-items: flex-start;
+        }
+    }
+
+    .policies-section {
+        .policies-list {
+            flex-direction: column;
+            gap: 12px;
+        }
+    }
+}

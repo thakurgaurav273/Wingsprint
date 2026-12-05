@@ -1,0 +1,362 @@
+.favourites-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 60px;
+}
+
+.page-header {
+    margin-bottom: 32px;
+
+    h1 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #112211;
+    }
+}
+
+// Tabs
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+
+    button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 16px 32px;
+        background: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #112211;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        svg {
+            color: #112211;
+        }
+
+        &.active {
+            background: #8DD3BB;
+        }
+
+        &:not(.active):hover {
+            background: #F5F5F5;
+        }
+    }
+}
+
+// Loading State
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px;
+
+    .spinner {
+        width: 48px;
+        height: 48px;
+        border: 4px solid #E5E5E5;
+        border-top-color: #8DD3BB;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    p {
+        margin-top: 16px;
+        color: #666;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// Empty State
+.empty-state {
+    text-align: center;
+    padding: 80px 40px;
+    background: white;
+    border-radius: 16px;
+
+    svg {
+        margin-bottom: 24px;
+    }
+
+    h3 {
+        font-size: 24px;
+        font-weight: 600;
+        color: #112211;
+        margin-bottom: 12px;
+    }
+
+    p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 32px;
+    }
+
+    button {
+        padding: 16px 40px;
+        background: #8DD3BB;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #112211;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover {
+            background: #7BC4AC;
+        }
+    }
+}
+
+// Favourites Content
+.favourites-content {
+    .hotel-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 24px;
+    }
+
+    .flight-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
+// Hotel Card
+.hotel-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .hotel-image {
+        position: relative;
+        height: 200px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: background 0.2s;
+
+            &:hover {
+                background: #FF8682;
+
+                svg {
+                    stroke: white;
+                }
+            }
+        }
+    }
+
+    .hotel-info {
+        padding: 20px;
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #112211;
+            margin-bottom: 8px;
+        }
+
+        .hotel-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 12px;
+
+            svg {
+                color: #FF8682;
+            }
+        }
+
+        .hotel-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+
+            .star-rating {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+
+                .star {
+                    color: #FFD700;
+                    font-size: 12px;
+                }
+
+                .star-text {
+                    font-size: 12px;
+                    color: #666;
+                }
+            }
+
+            .amenity-count {
+                font-size: 12px;
+                color: #666;
+            }
+        }
+
+        .hotel-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+
+            .rating-score {
+                background: #F5F5F5;
+                border: 1px solid #8DD3BB;
+                border-radius: 4px;
+                padding: 4px 8px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            .rating-text {
+                font-size: 12px;
+                font-weight: 500;
+            }
+
+            .review-count {
+                font-size: 12px;
+                color: #666;
+            }
+        }
+
+        .hotel-price {
+            margin-bottom: 16px;
+
+            .starting-from {
+                display: block;
+                font-size: 12px;
+                color: #666;
+            }
+
+            .price {
+                font-size: 24px;
+                font-weight: 700;
+                color: #FF8682;
+
+                .per-night {
+                    font-size: 12px;
+                    font-weight: 400;
+                }
+            }
+        }
+
+        .view-btn {
+            width: 100%;
+            padding: 14px;
+            background: #8DD3BB;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #112211;
+            cursor: pointer;
+            transition: background 0.2s;
+
+            &:hover {
+                background: #7BC4AC;
+            }
+        }
+    }
+}
+
+// Flight Card
+.flight-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+
+    &:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .flight-id {
+        font-size: 14px;
+        color: #112211;
+    }
+
+    .remove-btn {
+        width: 32px;
+        height: 32px;
+        background: #F5F5F5;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+
+        &:hover {
+            background: #FF8682;
+
+            svg {
+                stroke: white;
+            }
+        }
+    }
+}
+
+// Responsive
+@media screen and (max-width: 768px) {
+    .favourites-page {
+        padding: 24px;
+    }
+
+    .tabs {
+        flex-direction: column;
+
+        button {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .favourites-content .hotel-cards {
+        grid-template-columns: 1fr;
+    }
+}

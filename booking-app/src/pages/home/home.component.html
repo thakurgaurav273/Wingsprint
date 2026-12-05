@@ -1,0 +1,152 @@
+<booking-app-banner></booking-app-banner>
+
+<div class="home-container-wrapper">
+    <div class="home">
+        <!-- Let's go places together -->
+        <div class="places-together sections">
+            <div class="section-header">
+                <div class="section-title-wrapper">
+                    <p class="section-title">Let's go places together</p>
+                    <p class="section-subtitle">Discover the latest offers and news and start planning your next trip
+                        with us.</p>
+                </div>
+                <button class="see-all-btn" (click)="seeAllPlaces()">See All</button>
+            </div>
+            <div class="traveler-map">
+                <div class="map-background">
+                    <img src="assets/Rectangle.png" alt="Map" class="map-image" />
+                    <!-- Traveler avatars positioned on map -->
+                    <div class="traveler-avatar" style="top: 20%; left: 35%;">
+                        <img src="assets/location.png" alt="James Doe" />
+                        <span class="traveler-name">James Doe</span>
+                    </div>
+                    <div class="traveler-avatar" style="top: 30%; left: 55%;">
+                        <img src="assets/location.png" alt="Sarah" />
+                        <span class="traveler-name">Sarah</span>
+                    </div>
+                    <div class="traveler-avatar" style="top: 60%; left: 25%;">
+                        <img src="assets/location.png" alt="James" />
+                        <span class="traveler-name">James</span>
+                    </div>
+                    <div class="traveler-avatar" style="top: 55%; left: 50%;">
+                        <img src="assets/location.png" alt="Mike" />
+                        <span class="traveler-name">Mike</span>
+                    </div>
+                    <div class="traveler-avatar" style="top: 70%; left: 70%;">
+                        <img src="assets/location.png" alt="Johnny" />
+                        <span class="traveler-name">Johnny</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fall into travel - Destination Cards -->
+        <div class="travel-locations sections">
+            <div class="section-header">
+                <div class="section-title-wrapper">
+                    <p class="section-title">Fall into travel</p>
+                    <p class="section-subtitle">Going somewhere to celebrate this season? Whether you're going home or
+                        somewhere to roam, we've got the travel deals to get you to your destination.</p>
+                </div>
+                <button class="see-all-btn" (click)="seeAllFlights()">See All</button>
+            </div>
+            <div class="travel-cards-wrapper">
+                <div class="destination-card">
+                    <img src="assets/Melbourne.png" alt="Melbourne" class="destination-image" />
+                    <div class="destination-info">
+                        <div class="destination-details">
+                            <span class="destination-name">Melbourne</span>
+                            <span class="destination-description">An amazing journey</span>
+                        </div>
+                        <span class="destination-price">$ 700</span>
+                    </div>
+                    <button class="book-flight-btn" (click)="bookFlight('Melbourne')">Book Flight</button>
+                </div>
+                <div class="destination-card">
+                    <img src="assets/Rectangle.png" alt="Paris" class="destination-image" />
+                    <div class="destination-info">
+                        <div class="destination-details">
+                            <span class="destination-name">Paris</span>
+                            <span class="destination-description">A Paris Adventure</span>
+                        </div>
+                        <span class="destination-price">$ 600</span>
+                    </div>
+                    <button class="book-flight-btn" (click)="bookFlight('Paris')">Book Flight</button>
+                </div>
+                <div class="destination-card">
+                    <img src="assets/Rectangle.png" alt="London" class="destination-image" />
+                    <div class="destination-info">
+                        <div class="destination-details">
+                            <span class="destination-name">London</span>
+                            <span class="destination-description">London eye adventure</span>
+                        </div>
+                        <span class="destination-price">$ 350</span>
+                    </div>
+                    <button class="book-flight-btn" (click)="bookFlight('London')">Book Flight</button>
+                </div>
+                <div class="destination-card">
+                    <img src="assets/Rectangle.png" alt="Columbia" class="destination-image" />
+                    <div class="destination-info">
+                        <div class="destination-details">
+                            <span class="destination-name">Columbia</span>
+                            <span class="destination-description">Amazing streets</span>
+                        </div>
+                        <span class="destination-price">$ 700</span>
+                    </div>
+                    <button class="book-flight-btn" (click)="bookFlight('Columbia')">Book Flight</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fall into travel - Featured Trip -->
+        <div class="featured-trip sections">
+            <div class="section-header">
+                <div class="section-title-wrapper">
+                    <p class="section-title">Fall into travel</p>
+                    <p class="section-subtitle">Going somewhere to celebrate this season? Whether you're going home or
+                        somewhere to roam, we've got the travel deals to get you to your destination.</p>
+                </div>
+                <button class="see-all-btn" (click)="seeAllFlights()">See All</button>
+            </div>
+            <div class="featured-content">
+                <div class="featured-trip-card">
+                    <div class="featured-trip-info">
+                        <h3 class="featured-trip-title">Backpacking Sri Lanka</h3>
+                        <div class="featured-trip-meta">
+                            <span class="trip-from">From</span>
+                            <span class="trip-price">$700</span>
+                        </div>
+                        <p class="featured-trip-description">
+                            Traveling is a unique experience as it's the best way to unplug from the pushes and pulls of
+                            daily life. It helps us to forget about our problems, frustrations, and fears at home.
+                            During our journey, we experience life in different ways. We explore new places, cultures,
+                            cuisines, traditions, and ways of living.
+                        </p>
+                        <button class="book-flight-btn large" (click)="bookFlight('Sri Lanka')">Book Flight</button>
+                    </div>
+                </div>
+                <div class="featured-images-grid">
+                    <div class="featured-image">
+                        <img src="assets/Rectangle.png" alt="Sri Lanka" />
+                    </div>
+                    <div class="featured-image">
+                        <img src="assets/Rectangle.png" alt="Sri Lanka" />
+                    </div>
+                    <div class="featured-image">
+                        <img src="assets/Rectangle.png" alt="Sri Lanka" />
+                    </div>
+                    <div class="featured-image">
+                        <img src="assets/Rectangle.png" alt="Sri Lanka" />
+                    </div>
+                    <div class="featured-image">
+                        <img src="assets/Rectangle.png" alt="Sri Lanka" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (showLoginCard) {
+<app-login></app-login>
+}

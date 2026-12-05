@@ -1,0 +1,25 @@
+# Local PostgreSQL for development and e2e tests (optional: Postgres.app works too).
+#   docker compose up -d
+# Then in .env / .env.test set DB_USER=wingsprint, DB_PASSWORD=wingsprint,
+# DB_PORT=5433. Creates wingsprint_dev; create wingsprint_test with:
+#   docker compose exec db createdb -U wingsprint wingsprint_test
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: wingsprint
+      POSTGRES_PASSWORD: wingsprint
+      POSTGRES_DB: wingsprint_dev
+    ports:
+      # 5433 so it never clashes with a Postgres already running on 5432.
+      - '5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U wingsprint']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

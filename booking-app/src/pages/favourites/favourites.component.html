@@ -1,0 +1,117 @@
+<div class="favourites-page">
+    <div class="page-header">
+        <h1>Favourites</h1>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button [class.active]="activeTab === 'flights'" (click)="selectTab('flights')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13"></path>
+                <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+            </svg>
+            Flights
+        </button>
+        <button [class.active]="activeTab === 'hotels'" (click)="selectTab('hotels')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            Stays
+        </button>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading your favourites...</p>
+    </div>
+
+    <!-- Flights Tab -->
+    <div *ngIf="!isLoading && activeTab === 'flights'" class="favourites-content">
+        <div *ngIf="favouriteFlightIds.length === 0" class="empty-state">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#E5E5E5" stroke-width="2">
+                <path d="M22 2L11 13"></path>
+                <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+            </svg>
+            <h3>No favourite flights yet</h3>
+            <p>Save flights you love to easily find them later</p>
+            <button routerLink="/search-results">Explore Flights</button>
+        </div>
+
+        <div *ngIf="favouriteFlightIds.length > 0" class="flight-cards">
+            <div *ngFor="let flightId of favouriteFlightIds" class="flight-card" (click)="viewFlight(flightId)">
+                <div class="flight-id">Flight ID: {{flightId}}</div>
+                <button class="remove-btn" (click)="removeFlightFavourite(flightId); $event.stopPropagation()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotels Tab -->
+    <div *ngIf="!isLoading && activeTab === 'hotels'" class="favourites-content">
+        <div *ngIf="favouriteHotels.length === 0" class="empty-state">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#E5E5E5" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <h3>No favourite hotels yet</h3>
+            <p>Save hotels you love to easily find them later</p>
+            <button routerLink="/hotel-search">Explore Hotels</button>
+        </div>
+
+        <div *ngIf="favouriteHotels.length > 0" class="hotel-cards">
+            <div *ngFor="let hotel of favouriteHotels" class="hotel-card" (click)="viewHotel(hotel)">
+                <div class="hotel-image">
+                    <img [src]="hotel.mainImage" [alt]="hotel.name">
+                    <button class="remove-btn" (click)="removeHotelFavourite(hotel.id, $event)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="hotel-info">
+                    <h3>{{hotel.name}}</h3>
+                    <div class="hotel-location">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>{{hotel.city}}, {{hotel.country}}</span>
+                    </div>
+
+                    <div class="hotel-meta">
+                        <div class="star-rating">
+                            <span *ngFor="let star of getStarArray(hotel.starRating)" class="star">★</span>
+                            <span class="star-text">{{hotel.starRating}} Star Hotel</span>
+                        </div>
+                        <div class="amenity-count">
+                            <span>{{(hotel.amenities && hotel.amenities.length) || 0}}+ Amenities</span>
+                        </div>
+                    </div>
+
+                    <div class="hotel-rating">
+                        <span class="rating-score">{{hotel.rating}}</span>
+                        <span class="rating-text">{{getRatingText(hotel.rating)}}</span>
+                        <span class="review-count">{{hotel.reviewCount}} reviews</span>
+                    </div>
+
+                    <div class="hotel-price">
+                        <span class="starting-from">starting from</span>
+                        <span class="price">${{getLowestPrice(hotel)}}<span class="per-night">/night</span></span>
+                    </div>
+
+                    <button class="view-btn">View Place</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+
+.globe__dropdown {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 200px;
+    background-color: white;
+    z-index: 1000;
+    padding: 4px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 24px rgb(0 0 0 / 20%);
+    
+    @media screen and (max-width: 768px) {
+        right: 10px;
+        width: calc(100vw - 40px);
+        max-width: 280px;
+        top: 60px;
+    }
+}
+
+// Profile dropdown specific positioning
+.profile-dropdown-wrapper .globe__dropdown {
+    top: 50px;
+    right: 0;
+    width: 180px;
+    
+    @media screen and (max-width: 768px) {
+        right: 0;
+        top: 50px;
+        width: 200px;
+    }
+}
+
+.globe__dropdown-list-item {
+    display: flex;
+    box-sizing: border-box;
+    padding: 8px 0;
+    gap: 10px;
+    border-bottom: 1px solid black;
+    cursor: pointer;
+}
+
+.globe__dropdown-list-item.last {
+    border-bottom: unset;
+}

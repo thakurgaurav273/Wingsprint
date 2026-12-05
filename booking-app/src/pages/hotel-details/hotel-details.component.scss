@@ -1,0 +1,673 @@
+.hotel-details-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 60px 60px;
+}
+
+// Breadcrumb
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 24px;
+
+    .separator {
+        color: #999;
+    }
+
+    .current {
+        color: #112211;
+        font-weight: 500;
+    }
+}
+
+// Hotel Header
+.hotel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+
+    .header-left {
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #112211;
+            margin-bottom: 12px;
+        }
+
+        .hotel-meta {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+
+            .location {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 14px;
+                color: #666;
+
+                svg {
+                    color: #FF8682;
+                }
+            }
+
+            .star-rating {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                .star {
+                    color: #FFD700;
+                    font-size: 14px;
+                }
+
+                .rating-score {
+                    background: #F5F5F5;
+                    border: 1px solid #8DD3BB;
+                    padding: 4px 10px;
+                    border-radius: 4px;
+                    font-size: 12px;
+                    font-weight: 600;
+                }
+
+                .rating-text {
+                    font-size: 12px;
+                    font-weight: 500;
+                }
+            }
+        }
+    }
+
+    .header-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 16px;
+
+        .price-info {
+            .price {
+                font-size: 32px;
+                font-weight: 700;
+                color: #FF8682;
+            }
+
+            .per-night {
+                font-size: 14px;
+                color: #666;
+            }
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+
+            .action-btn {
+                width: 48px;
+                height: 48px;
+                background: white;
+                border: 1px solid #8DD3BB;
+                border-radius: 4px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.2s;
+
+                &:hover {
+                    background: #F5F5F5;
+                }
+            }
+
+            .book-now-btn {
+                padding: 14px 24px;
+                background: #8DD3BB;
+                border: none;
+                border-radius: 4px;
+                font-size: 14px;
+                font-weight: 600;
+                color: #112211;
+                cursor: pointer;
+                transition: background 0.2s;
+
+                &:hover {
+                    background: #7BC4AC;
+                }
+            }
+        }
+    }
+}
+
+// Image Gallery
+.image-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+
+    .main-image {
+        height: 400px;
+        border-radius: 12px;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .thumbnail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+
+        .thumbnail {
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: border-color 0.2s;
+
+            &.active,
+            &:hover {
+                border-color: #8DD3BB;
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        .view-all-photos {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F5F5F5;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #112211;
+            cursor: pointer;
+
+            &:hover {
+                background: #E5E5E5;
+            }
+        }
+    }
+}
+
+// Sections common styles
+section {
+    margin-bottom: 40px;
+
+    h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #112211;
+        margin-bottom: 20px;
+    }
+}
+
+// Overview Section
+.overview-section {
+    .description {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #666;
+        margin-bottom: 24px;
+    }
+
+    .quick-info {
+        display: flex;
+        gap: 24px;
+        padding: 24px;
+        background: #F8F8F8;
+        border-radius: 12px;
+
+        .rating-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-right: 24px;
+            border-right: 1px solid #E5E5E5;
+
+            .score {
+                background: #8DD3BB;
+                padding: 12px 16px;
+                border-radius: 8px;
+                font-size: 20px;
+                font-weight: 600;
+                color: #112211;
+            }
+
+            .rating-details {
+                display: flex;
+                flex-direction: column;
+
+                .text {
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: #112211;
+                }
+
+                .reviews {
+                    font-size: 12px;
+                    color: #666;
+                }
+            }
+        }
+
+        .info-items {
+            display: flex;
+            gap: 24px;
+            flex: 1;
+
+            .info-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+
+                .icon {
+                    width: 36px;
+                    height: 36px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    svg {
+                        color: #112211;
+                    }
+                }
+
+                span {
+                    font-size: 12px;
+                    color: #666;
+                    text-align: center;
+                }
+            }
+        }
+    }
+}
+
+// Rooms Section
+.rooms-section {
+    .rooms-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .room-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        background: white;
+        border: 1px solid #E5E5E5;
+        border-radius: 12px;
+
+        .room-image {
+            width: 80px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        .room-info {
+            flex: 1;
+
+            h3 {
+                font-size: 14px;
+                font-weight: 500;
+                color: #112211;
+            }
+        }
+
+        .room-price {
+            text-align: right;
+
+            .price {
+                font-size: 20px;
+                font-weight: 600;
+                color: #112211;
+            }
+
+            .per-night {
+                font-size: 12px;
+                color: #666;
+            }
+        }
+
+        .book-btn {
+            padding: 12px 24px;
+            background: #8DD3BB;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #112211;
+            cursor: pointer;
+            transition: background 0.2s;
+
+            &:hover {
+                background: #7BC4AC;
+            }
+        }
+    }
+}
+
+// Map Section
+.map-section {
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+
+        h2 {
+            margin-bottom: 0;
+        }
+
+        .view-map-btn {
+            background: none;
+            border: none;
+            color: #FF8682;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .map-container {
+        border-radius: 12px;
+        overflow: hidden;
+
+        .map-placeholder {
+            height: 300px;
+            background: #F5F5F5;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        .address-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px;
+            background: white;
+            border: 1px solid #E5E5E5;
+            font-size: 14px;
+            color: #666;
+
+            svg {
+                color: #FF8682;
+            }
+        }
+    }
+}
+
+// Amenities Section
+.amenities-section {
+    .amenities-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .amenity-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        background: white;
+        border: 1px solid #E5E5E5;
+        border-radius: 8px;
+
+        .icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F5F5F5;
+            border-radius: 4px;
+
+            svg {
+                color: #8DD3BB;
+            }
+        }
+
+        span {
+            font-size: 14px;
+            color: #112211;
+        }
+    }
+
+    .show-more-btn {
+        color: #FF8682;
+        background: none;
+        border: none;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+// Reviews Section
+.reviews-section {
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 24px;
+
+        .reviews-summary {
+            h2 {
+                margin-bottom: 12px;
+            }
+
+            .rating-summary {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                .score {
+                    font-size: 28px;
+                    font-weight: 700;
+                    color: #112211;
+                }
+
+                .text {
+                    font-size: 16px;
+                    font-weight: 600;
+                    color: #112211;
+                }
+
+                .count {
+                    font-size: 14px;
+                    color: #666;
+                }
+            }
+        }
+
+        .give-review-btn {
+            padding: 12px 24px;
+            background: #8DD3BB;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #112211;
+            cursor: pointer;
+            transition: background 0.2s;
+
+            &:hover {
+                background: #7BC4AC;
+            }
+        }
+    }
+
+    .reviews-list {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .review-card {
+        padding: 24px;
+        background: white;
+        border: 1px solid #E5E5E5;
+        border-radius: 12px;
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+
+            .avatar {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                overflow: hidden;
+                background: #F5F5F5;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+
+            .details {
+                .rating {
+                    display: block;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: #112211;
+                    margin-bottom: 4px;
+                }
+
+                .name {
+                    font-size: 14px;
+                    color: #666;
+                }
+            }
+        }
+
+        .comment {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #666;
+        }
+    }
+}
+
+// Loading State
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px;
+
+    .spinner {
+        width: 48px;
+        height: 48px;
+        border: 4px solid #E5E5E5;
+        border-top-color: #8DD3BB;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    p {
+        margin-top: 16px;
+        color: #666;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// Responsive
+@media screen and (max-width: 1024px) {
+    .hotel-details-page {
+        padding: 24px;
+    }
+
+    .hotel-header {
+        flex-direction: column;
+        gap: 24px;
+
+        .header-right {
+            width: 100%;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+    }
+
+    .image-gallery {
+        grid-template-columns: 1fr;
+
+        .thumbnail-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .overview-section .quick-info {
+        flex-direction: column;
+
+        .rating-box {
+            padding-right: 0;
+            padding-bottom: 16px;
+            border-right: none;
+            border-bottom: 1px solid #E5E5E5;
+        }
+
+        .info-items {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    }
+
+    .room-card {
+        flex-wrap: wrap;
+
+        .room-info {
+            width: 100%;
+        }
+    }
+}

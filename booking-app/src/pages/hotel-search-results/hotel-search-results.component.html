@@ -1,0 +1,230 @@
+<div class="hotel-search-page">
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <div class="search-form">
+            <div class="form-group">
+                <label>Enter Destination</label>
+                <input type="text" [(ngModel)]="destination" placeholder="Istanbul, Turkey">
+            </div>
+            <div class="form-group">
+                <label>Check In</label>
+                <input type="date" [(ngModel)]="checkIn">
+            </div>
+            <div class="form-group">
+                <label>Check Out</label>
+                <input type="date" [(ngModel)]="checkOut">
+            </div>
+            <div class="form-group">
+                <label>Rooms & Guests</label>
+                <select [(ngModel)]="rooms">
+                    <option value="1">1 room, {{guests}} guests</option>
+                    <option value="2">2 rooms, {{guests * 2}} guests</option>
+                    <option value="3">3 rooms, {{guests * 3}} guests</option>
+                </select>
+            </div>
+            <button class="search-btn" (click)="onSearch()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="content-wrapper">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar">
+            <h2>Filters</h2>
+
+            <!-- Price Range -->
+            <div class="filter-section">
+                <h3>Price</h3>
+                <div class="price-range">
+                    <input type="range" [(ngModel)]="minPrice" min="0" max="1200" step="50" class="range-slider">
+                    <div class="price-labels">
+                        <span>${{minPrice}}</span>
+                        <span>${{maxPrice}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rating -->
+            <div class="filter-section">
+                <h3>Rating</h3>
+                <div class="rating-buttons">
+                    <button *ngFor="let rating of [0, 1, 2, 3, 4]" [class.active]="isRatingSelected(rating)"
+                        (click)="toggleRating(rating)">
+                        {{rating}}+
+                    </button>
+                </div>
+            </div>
+
+            <!-- Freebies -->
+            <div class="filter-section">
+                <h3>Freebies</h3>
+                <div class="checkbox-list">
+                    <label class="checkbox-item">
+                        <input type="checkbox" [(ngModel)]="freeBreakfast" (change)="applyFilters()">
+                        <span>Free breakfast</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" [(ngModel)]="freeParking" (change)="applyFilters()">
+                        <span>Free parking</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" [(ngModel)]="freeWifi" (change)="applyFilters()">
+                        <span>Free internet</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" [(ngModel)]="freeAirportShuttle" (change)="applyFilters()">
+                        <span>Free airport shuttle</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" [(ngModel)]="freeCancellation" (change)="applyFilters()">
+                        <span>Free cancellation</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Amenities -->
+            <div class="filter-section">
+                <h3>Amenities</h3>
+                <div class="checkbox-list">
+                    <label class="checkbox-item">
+                        <input type="checkbox" [(ngModel)]="amenities.frontDesk" (change)="applyFilters()">
+                        <span>24hr front desk</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" [(ngModel)]="amenities.airConditioned" (change)="applyFilters()">
+                        <span>Air-conditioned</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" [(ngModel)]="amenities.fitness" (change)="applyFilters()">
+                        <span>Fitness</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" [(ngModel)]="amenities.pool" (change)="applyFilters()">
+                        <span>Pool</span>
+                    </label>
+                </div>
+                <button class="show-more-btn">+24 more</button>
+            </div>
+        </aside>
+
+        <!-- Results Section -->
+        <main class="results-section">
+            <!-- Tabs -->
+            <div class="results-tabs">
+                <button [class.active]="selectedTab === 'hotels'" (click)="selectTab('hotels')">
+                    <span class="tab-name">Hotels</span>
+                    <span class="tab-count">{{totalHotels}} places</span>
+                </button>
+                <button [class.active]="selectedTab === 'motels'" (click)="selectTab('motels')">
+                    <span class="tab-name">Motels</span>
+                    <span class="tab-count">0 places</span>
+                </button>
+                <button [class.active]="selectedTab === 'resorts'" (click)="selectTab('resorts')">
+                    <span class="tab-name">Resorts</span>
+                    <span class="tab-count">0 places</span>
+                </button>
+            </div>
+
+            <!-- Results Header -->
+            <div class="results-header">
+                <span class="results-count">Showing {{hotels.length}} of <span class="highlight">{{totalHotels}}
+                        places</span></span>
+                <div class="sort-dropdown">
+                    <label>Sort by</label>
+                    <select [(ngModel)]="sortBy" (change)="onSortChange()">
+                        <option value="recommended">Recommended</option>
+                        <option value="price_low">Price: Low to High</option>
+                        <option value="price_high">Price: High to Low</option>
+                        <option value="rating">Rating</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div *ngIf="isLoading" class="loading-state">
+                <div class="spinner"></div>
+                <p>Searching for hotels...</p>
+            </div>
+
+            <!-- Hotel Cards -->
+            <div *ngIf="!isLoading" class="hotel-cards">
+                <div *ngFor="let hotel of hotels" class="hotel-card" (click)="viewHotel(hotel)">
+                    <div class="hotel-image">
+                        <img [src]="hotel.mainImage" [alt]="hotel.name">
+                        <span class="image-count">{{(hotel.images && hotel.images.length) || 1}} images</span>
+                    </div>
+
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">{{hotel.name}}</h3>
+                        <div class="hotel-location">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>{{hotel.address}}</span>
+                        </div>
+
+                        <div class="hotel-meta">
+                            <div class="star-rating">
+                                <span *ngFor="let star of getStarArray(hotel.starRating)" class="star">★</span>
+                                <span class="star-text">{{hotel.starRating}} Star Hotel</span>
+                            </div>
+                            <div class="amenity-count">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                </svg>
+                                <span>{{getAmenityCount(hotel)}}+ Amenities</span>
+                            </div>
+                        </div>
+
+                        <div class="hotel-rating">
+                            <span class="rating-score">{{hotel.rating}}</span>
+                            <span class="rating-text">Very Good</span>
+                            <span class="review-count">{{hotel.reviewCount}} reviews</span>
+                        </div>
+
+                        <div class="hotel-actions">
+                            <button class="favourite-btn" [class.active]="isFavourite(hotel.id)"
+                                (click)="toggleFavourite(hotel.id, $event)">
+                                <svg width="20" height="20" viewBox="0 0 24 24"
+                                    [attr.fill]="isFavourite(hotel.id) ? '#8DD3BB' : 'none'" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                    </path>
+                                </svg>
+                            </button>
+                            <button class="view-btn" (click)="viewHotel(hotel)">View Place</button>
+                        </div>
+                    </div>
+
+                    <div class="hotel-price">
+                        <span class="starting-from">starting from</span>
+                        <span class="price">${{getLowestPrice(hotel)}}<span class="per-night">/night</span></span>
+                        <span class="tax-info">excl. tax</span>
+                    </div>
+                </div>
+
+                <!-- No Results -->
+                <div *ngIf="hotels.length === 0" class="no-results">
+                    <h3>No hotels found</h3>
+                    <p>Try adjusting your filters or search criteria</p>
+                </div>
+            </div>
+
+            <!-- Show More Button -->
+            <button *ngIf="hotels.length > 0 && hotels.length < totalHotels" class="show-more-results"
+                (click)="showMoreResults()">
+                Show more results
+            </button>
+        </main>
+    </div>
+</div>

@@ -1,0 +1,134 @@
+<div class="flight-details-page">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="#">Turkey</a>
+        <span class="separator">›</span>
+        <a href="#">Istanbul</a>
+        <span class="separator">›</span>
+        <span class="current">{{flight?.airline}} {{flight?.aircraft}}</span>
+    </div>
+
+    <!-- Flight Header -->
+    <div class="flight-header">
+        <div class="flight-info">
+            <h1 class="flight-title">{{flight?.airline}} {{flight?.aircraft}}</h1>
+            <div class="location">
+                <img src="assets/location.png" alt="Location" class="location-icon" />
+                <span>{{flight?.location || 'Gümüşsuyu Mah. Inönü Cad. No:8, Istanbul 34437'}}</span>
+            </div>
+            <div class="rating-row">
+                <span class="rating-badge">{{flight?.rating || '4.2'}}</span>
+                <span class="rating-text">Very Good</span>
+                <span class="review-count">{{flight?.reviewCount || 54}} reviews</span>
+            </div>
+        </div>
+        <div class="flight-actions">
+            <span class="price">${{getPrice()}}</span>
+            <div class="action-buttons">
+                <button class="action-btn" [class.active]="isFavorite" (click)="toggleFavorite()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                </button>
+                <button class="action-btn" (click)="share()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                </button>
+                <button class="book-now-btn" (click)="bookNow()">Book now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Flight Image -->
+    <div class="flight-image-container">
+        <img [src]="flight?.mainImage || 'assets/flight.jpeg'" alt="Flight" class="main-flight-image" />
+    </div>
+
+    <!-- Basic Economy Features -->
+    <div class="features-section">
+        <div class="features-header">
+            <h2>Basic Economy Features</h2>
+            <div class="class-selection">
+                <label class="class-option">
+                    <input type="checkbox" [checked]="selectedClass === 'economy'" (change)="selectClass('economy')" />
+                    <span>Economy</span>
+                </label>
+                <label class="class-option">
+                    <input type="checkbox" [checked]="selectedClass === 'first'" (change)="selectClass('first')" />
+                    <span>First Class</span>
+                </label>
+                <label class="class-option">
+                    <input type="checkbox" [checked]="selectedClass === 'business'"
+                        (change)="selectClass('business')" />
+                    <span>Business Class</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="feature-thumbnails">
+            <div class="thumbnail" *ngFor="let thumb of featureThumbnails">
+                <img [src]="thumb" alt="Feature" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Airlines Policies -->
+    <div class="policies-section">
+        <h2 class="section-title">{{flight?.airline}} Airlines Policies</h2>
+        <div class="policies-list">
+            <div class="policy-item" *ngFor="let policy of flight?.policies">
+                <span class="policy-icon">●</span>
+                <span>{{policy}}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flight Segments -->
+    <div class="segments-section">
+        <div class="segment" *ngFor="let segment of flight?.segments; let i = index">
+            <div class="segment-header">
+                <span class="segment-type">{{i === 0 ? 'Departure' : 'Return'}} {{segment.date}}</span>
+                <span class="segment-duration">{{segment.duration}}</span>
+            </div>
+
+            <div class="segment-content">
+                <div class="airline-info">
+                    <img [src]="flight?.airlineLogo || 'assets/emirates.png'" alt="Airline" class="airline-logo" />
+                    <div class="airline-details">
+                        <span class="airline-name">{{segment.airline}}</span>
+                        <span class="aircraft">{{segment.aircraft}}</span>
+                    </div>
+                </div>
+
+                <div class="amenities">
+                    <span class="amenity" *ngFor="let amenity of segment.amenities">
+                        <img [src]="'assets/' + amenity + '.svg'" [alt]="amenity" onerror="this.style.display='none'" />
+                    </span>
+                </div>
+            </div>
+
+            <div class="flight-timeline">
+                <div class="time-block">
+                    <span class="time">{{segment.departureTime}}</span>
+                    <span class="airport">{{segment.origin}}</span>
+                </div>
+                <div class="timeline-visual">
+                    <div class="line"></div>
+                    <div class="plane-icon">✈</div>
+                    <div class="line"></div>
+                </div>
+                <div class="time-block">
+                    <span class="time">{{segment.arrivalTime}}</span>
+                    <span class="airport">{{segment.destination}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
